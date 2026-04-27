@@ -1,0 +1,65 @@
+﻿@model IEnumerable<WebApplication1.Models.Producto>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 id="titulofav">⭐Favoritos⭐</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-secondary">Agregar Producto</a>
+</p>
+
+@if(ViewBag.Favoritos == 0)
+{
+    <h2 style="color:red">AÚN NO HAY PRODUCTOS FAVORITOS</h2>
+}
+else
+{
+    <p><strong>Favoritos:</strong> @ViewBag.Favoritos</p>
+    <p><strong>Productos registrados:</strong> @ViewBag.PRODUCTOS</p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    Nombre
+                </th>
+                <th>
+                    Categoria
+                </th>
+                <th>
+                    Precio
+                </th>
+                <th>
+                    Marca
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.categoria)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.precio)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.marca)
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-info">✏️</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">🗑️</a>
+                    </td>
+                </tr>
+
+            }
+        </tbody>
+    </table>
+}
+<a asp-action="Lista" class="btn btn-outline-secondary">Todos los Productos</a>
